@@ -1,0 +1,38 @@
+version: "3.9"
+services:
+  scanner:
+    build:
+      context: ./scanner-engine
+    environment:
+      - SCANNER_PORT=9000
+    ports:
+      - "9000:9000"
+    volumes:
+      - scan-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      - SCANNER_URL=http://scanner:9000
+      - SCAN_DATA_DIR=/data/scans
+    ports:
+      - "8081:8081"
+    volumes:
+      - scan-data:/data
+    depends_on:
+      - scanner
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_BASE=http://localhost:8081
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  scan-data:

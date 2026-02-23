@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+scanner:
+  url: ${SCANNER_URL:http://scanner:9000}
+  dataDir: ${SCAN_DATA_DIR:/data/scans}
+
+spring:
+  application:
+    name: devsecops-security-platform
